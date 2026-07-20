@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  /* Hide search controls, navigation bar, headers, buttons, etc. */
+  nav,
+  header,
+  #domain-input,
+  label[for="domain-input"],
+  button,
+  select,
+  input[type="checkbox"],
+  .border-t.border-gray-800.flex.justify-between.items-center, /* ResultCard footer actions */
+  .fixed.inset-0.z-50 /* ScanHistory drawer */ {
+    display: none !important;
+  }
+
+  /* Make background white and text dark for high contrast print readability */
+  body, 
+  .bg-gray-950,
+  .bg-gray-900,
+  .bg-gray-850,
+  .bg-gray-800\/50,
+  .bg-black\/30 {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  /* Keep borders and layouts clean */
+  .border,
+  .border-gray-800,
+  .border-gray-700 {
+    border-color: #d1d5db !important;
+  }
+
+  .text-white {
+    color: #111827 !important;
+  }
+
+  .text-gray-400,
+  .text-gray-500,
+  .text-xs {
+    color: #4b5563 !important;
+  }
+
+  .text-cyan-400 {
+    color: #0284c7 !important; /* Standard print blue */
+  }
+
+  .bg-emerald-500\/10,
+  .bg-yellow-500\/10,
+  .bg-red-500\/10 {
+    background: transparent !important;
+    border-width: 2px !important;
+  }
+
+  .text-emerald-400 {
+    color: #15803d !important;
+  }
+
+  .text-yellow-400 {
+    color: #b45309 !important;
+  }
+
+  .text-red-400 {
+    color: #b91c1c !important;
+  }
+
+  /* Force print layouts to take full width */
+  .max-w-8xl,
+  .grid {
+    max-width: 100% !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* Prevent card breaking across pages */
+  .rounded-2xl {
+    page-break-inside: avoid !important;
+    margin-bottom: 20px !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+    border: 1px solid #e5e7eb !important;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out forwards;
+}
+
+/* Light Theme Override Style Sheet */
+body.light-theme {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%) !important;
+  color: #1f2937 !important;
+}
+
+body.light-theme .bg-gray-950,
+body.light-theme .bg-gray-900 {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+}
+
+body.light-theme .bg-gray-800,
+body.light-theme .bg-gray-800\/50,
+body.light-theme .bg-black\/25,
+body.light-theme .bg-black\/30 {
+  background-color: #f9fafb !important;
+  border-color: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+body.light-theme .text-white {
+  color: #111827 !important;
+}
+
+body.light-theme .text-gray-200,
+body.light-theme .text-gray-300 {
+  color: #374151 !important;
+}
+
+body.light-theme .text-gray-400 {
+  color: #6b7280 !important;
+}
+
+body.light-theme .border-gray-800,
+body.light-theme .border-gray-700 {
+  border-color: #e5e7eb !important;
+}
+
+body.light-theme input,
+body.light-theme select {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #d1d5db !important;
+}
+
+body.light-theme pre {
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+}

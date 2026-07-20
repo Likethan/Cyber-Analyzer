@@ -1,0 +1,8 @@
+flask==3.0.2
+flask-cors==4.0.0
+dnspython==2.6.1
+requests==2.31.0
+python-whois==0.8.0
+torch
+transformers
+tenacity
