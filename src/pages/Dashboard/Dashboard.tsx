@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import axios from "axios";
 import {
   Search, Shield, Grid3x3, List, AlertTriangle,
@@ -18,7 +18,7 @@ import {
   endpointMeta
 } from "./types-and-constants";
 
-const BASE_URL = "http://127.0.0.1:5000/api";
+const BASE_URL = "/api";
 
 const Dashboard: React.FC = () => {
   const { showToast } = useToast();
@@ -26,6 +26,7 @@ const Dashboard: React.FC = () => {
   const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>({});
   const [results, setResults] = useState<ResultData>({});
   const [error, setError] = useState("");
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'online' | 'offline'>('checking');
   const [copiedEndpoint, setCopiedEndpoint] = useState("");
   const [expandedEndpoint, setExpandedEndpoint] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -35,6 +36,25 @@ const Dashboard: React.FC = () => {
   const [showOnlyIssues, setShowOnlyIssues] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
+  const checkBackend = useCallback(async () => {
+    try {
+      const res = await axios.get(`${BASE_URL}/health`, { timeout: 2500 });
+      if (res.status === 200) {
+        setBackendStatus('online');
+      } else {
+        setBackendStatus('offline');
+      }
+    } catch {
+      setBackendStatus('offline');
+    }
+  }, []);
+
+  useEffect(() => {
+    checkBackend();
+    const interval = setInterval(checkBackend, 20000);
+    return () => clearInterval(interval);
+  }, [checkBackend]);
 
   const handleSelectHistoryScan = useCallback((historicalDomain: string, historicalResults: ResultData) => {
     setDomain(historicalDomain);
@@ -102,12 +122,16 @@ const Dashboard: React.FC = () => {
           const res = await axios.get(url);
           collectedResults[name] = res.data;
           setResults((prev) => ({ ...prev, [name]: res.data }));
-        } catch (err) {
+        } catch (err: any) {
           console.error(`Error fetching ${name}:`, err);
-          collectedResults[name] = "Error fetching data";
+          const isNetworkError = err?.code === "ERR_NETWORK" || !err?.response;
+          const msg = isNetworkError
+            ? "Backend offline (port 5000)"
+            : (err?.response?.data?.error || "Error fetching data");
+          collectedResults[name] = msg;
           setResults((prev) => ({
             ...prev,
-            [name]: "Error fetching data"
+            [name]: msg
           }));
         } finally {
           activeEndpoints.delete(name);
@@ -162,11 +186,15 @@ const Dashboard: React.FC = () => {
     try {
       const res = await axios.get(url);
       setResults((prev) => ({ ...prev, [endpoint]: res.data }));
-    } catch (err) {
+    } catch (err: any) {
       console.error(`Error refreshing ${endpoint}:`, err);
+      const isNetworkError = err?.code === "ERR_NETWORK" || !err?.response;
+      const msg = isNetworkError
+        ? "Backend offline (port 5000)"
+        : (err?.response?.data?.error || "Error fetching data");
       setResults((prev) => ({
         ...prev,
-        [endpoint]: "Error fetching data"
+        [endpoint]: msg
       }));
     } finally {
       setLoadingStates((prev) => ({ ...prev, [endpoint]: false }));
@@ -176,6 +204,8 @@ const Dashboard: React.FC = () => {
 
   const copyToClipboard = useCallback((endpoint: string, text: string) => {
     navigator.clipboard.writeText(text);
+    setCopiedEndpoint(endpoint);
+    setTimeout(() => setCopiedEndpoint(""), 2000);
     showToast(`Copied ${endpointMeta[endpoint]?.title || endpoint} results to clipboard!`, 'success');
   }, [showToast]);
 
@@ -202,7 +232,31 @@ const Dashboard: React.FC = () => {
               <Shield className="w-8 h-8 text-cyan-500" />
               <h1 className="text-2xl font-bold tracking-wide">Website Security Analyzer</h1>
             </div>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              {/* Backend Status Pill */}
+              <div 
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-900 border border-gray-800 cursor-pointer hover:bg-gray-800 transition"
+                onClick={checkBackend}
+                title="Click to recheck backend connection"
+              >
+                <span className={`w-2.5 h-2.5 rounded-full ${
+                  backendStatus === 'online'
+                    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
+                    : backendStatus === 'offline'
+                    ? 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]'
+                    : 'bg-amber-400 animate-pulse'
+                }`} />
+                <span className={
+                  backendStatus === 'online'
+                    ? 'text-emerald-400'
+                    : backendStatus === 'offline'
+                    ? 'text-rose-400'
+                    : 'text-amber-400'
+                }>
+                  {backendStatus === 'online' ? 'API Online' : backendStatus === 'offline' ? 'API Offline' : 'Connecting...'}
+                </span>
+              </div>
+
               <button
                 onClick={() => setIsHistoryOpen(true)}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 transition text-sm font-medium"
@@ -230,6 +284,24 @@ const Dashboard: React.FC = () => {
         </header>
 
         <div className="py-8">
+          {backendStatus === 'offline' && (
+            <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-rose-300">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="w-5 h-5 text-rose-400 flex-shrink-0" />
+                <div className="text-sm">
+                  <span className="font-semibold">Backend API is currently offline on port 5000.</span>
+                  <span className="text-rose-300/80 ml-1">Running <code className="bg-gray-900 px-2 py-0.5 rounded text-rose-200">npm run dev</code> or <code className="bg-gray-900 px-2 py-0.5 rounded text-rose-200">start.bat</code> will automatically start both frontend and backend for you!</span>
+                </div>
+              </div>
+              <button
+                onClick={checkBackend}
+                className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition flex-shrink-0"
+              >
+                Check Connection
+              </button>
+            </div>
+          )}
+
           <div className="bg-gray-900 rounded-2xl p-6 shadow-xl border border-gray-800">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">

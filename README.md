@@ -41,28 +41,17 @@ A full-stack OSINT toolkit for quick domain/URL security analysis. Built with a 
 ---
 
 ## Quick Start
-
-### Backend
-
+ 
+Running the app is now a single step:
+ 
 ```bash
-cd api
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
-pip install -r requirements.txt
-python app.py
-# → http://127.0.0.1:5000
-```
-
-### Frontend
-
-```bash
-npm install
 npm run dev
-# → http://localhost:5173
+# or double-click start.bat
 ```
-
-> Both servers must run simultaneously. The frontend proxies API calls to `http://127.0.0.1:5000`.
+ 
+> **Automatic Backend Management**: Running `npm run dev` (or `start.bat`) automatically checks if the Python Flask backend is running on port 5000 and starts it for you if it isn't. You never need to manually start the backend in a separate terminal!
+ 
+If you ever want to run the backend in the background silently without a terminal, you can also double-click `start-backend-silent.vbs`.
 
 ---
 

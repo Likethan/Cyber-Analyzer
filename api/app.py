@@ -153,6 +153,10 @@ def get_domain_folder(url):
 # Security Analysis Endpoints
 # ============================
 
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({"status": "ok", "service": "CyberAnalyzer API"}), 200
+
 @app.route("/api/status", methods=["GET"])
 def up_or_down():
     url = request.args.get("url")

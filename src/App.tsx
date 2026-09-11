@@ -10,8 +10,6 @@ const App: React.FC = () => {
     <ToastProvider>
       <Router>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-
         body {
           font-family: 'Inter', sans-serif;
           background: linear-gradient(135deg, #1f2937 0%, #111827 100%);

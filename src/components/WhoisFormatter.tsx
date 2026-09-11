@@ -34,13 +34,13 @@ const WhoisFormatter: React.FC<WhoisFormatterProps> = ({ data }) => {
     return val ? [String(val)] : [];
   };
 
-  const registrar = getSingleVal(data.registrar);
-  const org = getSingleVal(data.org || data.organization);
-  const creationDate = getSingleVal(data.creation_date);
-  const expirationDate = getSingleVal(data.expiration_date);
-  const updatedDate = getSingleVal(data.updated_date);
-  const statusList = getListVal(data.status);
-  const nameServers = getListVal(data.name_servers);
+  const registrar = getSingleVal(data.registrar || data.Registrar);
+  const org = getSingleVal(data.org || data.organization || data.Organization);
+  const creationDate = getSingleVal(data.creation_date || data['Creation Date'] || data.creationDate);
+  const expirationDate = getSingleVal(data.expiration_date || data['Expiration Date'] || data.expirationDate);
+  const updatedDate = getSingleVal(data.updated_date || data['Updated Date'] || data.updatedDate);
+  const statusList = getListVal(data.status || data.Status);
+  const nameServers = getListVal(data.name_servers || data['Name Servers'] || data.nameservers);
 
   return (
     <div className="space-y-4 text-sm text-gray-200">

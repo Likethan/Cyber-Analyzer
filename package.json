@@ -4,12 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "start": "vite",
+    "dev": "node scripts/dev.js",
+    "start": "node scripts/dev.js",
+    "dev:frontend": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "python api/app.py"
+    "server": "python api/app.py",
+    "server:bg": "powershell -WindowStyle Hidden -Command \"Start-Process python -ArgumentList 'api/app.py' -WindowStyle Hidden\""
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
