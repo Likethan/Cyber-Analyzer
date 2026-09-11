@@ -1,130 +1,163 @@
-# CyberAnalyzer — Website OSINT & Security Dashboard
+# 🛡️ CyberAnalyzer — Website Security & OSINT Dashboard
 
-A full-stack OSINT toolkit for quick domain/URL security analysis. Built with a React + TypeScript frontend and a Python Flask backend, it runs 17 parallel checks and presents results in a modern dark-mode dashboard.
+### An AI-Powered OSINT Platform for Comprehensive Website Security, Infrastructure, and Intelligence Analysis
 
----
-
-## Stack
-
-| Layer | Tech |
-|-------|------|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
-| Backend | Python 3, Flask, Flask-CORS |
-| Animations | Framer Motion |
-| DNS | dnspython |
-| ML Phishing | Rule-based heuristics (Machine_Learning.py) |
-| Screenshots | Playwright (headless Chromium) |
+> Analyze websites with AI-driven insights, Open Source Intelligence (OSINT), Machine Learning, and advanced security analysis through a unified, high-performance dashboard.
 
 ---
 
-## Features
+## Overview
 
-- **17 OSINT modules** run concurrently per domain
-- SSL certificate inspection (expiry, issuer, PEM)
-- HTTP security headers audit (CSP, HSTS, X-Frame-Options…)
-- DNS records (A, AAAA, MX, NS, TXT) via parallel queries
-- WHOIS registration & domain lifespan
-- Open port scan (80, 443, 22, 21, 25, 3306)
-- Server geolocation via ipinfo.io
-- Traceroute (no reverse DNS — fast)
-- Subdomain sweep (parallelized)
-- Wayback Machine archive stats
-- Carbon footprint estimation + eco rating (A+→F)
-- Page rank & global traffic rank
-- Phishing detection (heuristics)
-- AI domain description
-- Website screenshot + favicon capture
-- Scan history (localStorage, last 20 scans)
-- Security score gauge (0–100)
-- PDF export via browser print
+**CyberAnalyzer** (Website Security & Intelligence Analyzer) is a full-stack cybersecurity and intelligence platform built with **Python (Flask)** and **React + TypeScript** that centralizes website reconnaissance and security analysis into one fast, unified application. Instead of using multiple independent tools for SSL inspection, DNS lookup, WHOIS analysis, HTTP security validation, phishing detection, server information, and historical website investigation, this platform combines 17 concurrent modules into a single, sleek dark-mode dashboard.
+
+The backend exposes modular REST APIs with in-memory caching and rate limiting, while the frontend delivers a responsive interface with instant loading, security scores, scan history, and PDF export capabilities.
+
+---
+
+## Key Features
+
+### 🔒 Security Audit
+- **Website Status & Latency**: Real-time HTTP availability and response latency measurement.
+- **SSL/TLS Certificate Analysis**: Validity, expiration countdown, certificate issuer, subject, and fingerprints.
+- **HTTP Security Header Audit**: Verification of strict headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy).
+- **HSTS Verification**: Strict-Transport-Security enforcement check.
+- **Open Port Detection**: Rapid non-intrusive scan of standard service ports (80, 443, 22, 21, 25, 3306).
+- **Phishing URL Detection**: Rule-based heuristics and machine learning indicators.
+
+### 🌐 Domain Intelligence & OSINT
+- **DNS Records Lookup**: Concurrent resolution of A, AAAA, MX, NS, and TXT records.
+- **WHOIS Registration**: Registrar, creation date, expiration, and domain lifespan.
+- **Server Information & Geolocation**: Hosting provider, ASN, organization, country, and IP location.
+- **IP Resolution**: Forward and reverse DNS mapping.
+- **Associated Subdomains**: Rapid sweep of common subdomains and hostnames.
+- **Traceroute**: Optimized hop-by-hop network routing trace.
+
+### ⚡ Performance & History
+- **Wayback Machine Stats**: Historical snapshot count, first snapshot, and latest snapshot date.
+- **Carbon Footprint Estimation**: Web page carbon emissions calculation with eco ratings (A+ to F).
+- **PageRank**: Open PageRank score and global traffic metrics.
+
+### 🎨 Visual & Intelligence
+- **Website Screenshot & Favicon**: Headless Chromium screenshot generation and automatic logo extraction.
+- **AI Domain Intelligence**: Automated description and metadata extraction.
+- **Scan History**: LocalStorage persistence storing the last 20 domain security scans.
+- **Overall Security Score**: Dynamic 0–100 security grade calculation with interactive gauge.
+- **PDF Report Export**: One-click printable PDF security audit reports.
+
+---
+
+## Technology Stack
+
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide Icons
+- **Backend**: Python 3, Flask, Flask-CORS, dnspython, python-whois, Playwright
+- **Storage & State**: Browser LocalStorage for scan history, in-memory caching (5-minute TTL) with rate-limiting
 
 ---
 
 ## Quick Start
- 
-Running the app is now a single step:
- 
+
+Running the app is a single step:
+
 ```bash
+# 1. Install dependencies (first time only)
+npm install
+pip install -r requirements.txt
+
+# 2. Start the development server
 npm run dev
 # or double-click start.bat
 ```
- 
-> **Automatic Backend Management**: Running `npm run dev` (or `start.bat`) automatically checks if the Python Flask backend is running on port 5000 and starts it for you if it isn't. You never need to manually start the backend in a separate terminal!
- 
-If you ever want to run the backend in the background silently without a terminal, you can also double-click `start-backend-silent.vbs`.
+
+> **⚡ Automated Backend Management**: Running `npm run dev` (or `start.bat`) automatically checks if the Python Flask backend is running on port 5000 and starts it for you if it isn't. You never need to manually start the backend in a separate terminal!
+>
+> If you want to run the backend silently in the background, you can double-click `start-backend-silent.vbs`.
 
 ---
 
 ## Project Structure
 
-```
+```text
 OSINT/
 ├── api/
-│   ├── app.py                  # Flask routes & caching
+│   ├── app.py                  # Central Flask API & routing
 │   ├── dns_records.py          # Parallel DNS lookups
 │   ├── dns_associated_hosts.py # Subdomain sweep
 │   ├── http_security.py        # Header audit
-│   ├── hsts.py                 # HSTS check
-│   ├── Ssl.py                  # SSL certificate fetch
-│   ├── up_or_down.py           # Status check
-│   ├── trace_route.py          # Traceroute
+│   ├── hsts.py                 # HSTS verification
+│   ├── Ssl.py                  # SSL certificate fetch & validation
+│   ├── up_or_down.py           # Website status & latency
+│   ├── trace_route.py          # Traceroute hops
 │   ├── open_ports.py           # Port scanner
-│   ├── server_info.py          # Geo + IP info
-│   ├── domain_details_whois.py # WHOIS
-│   ├── archive.py              # Wayback Machine
-│   ├── carbon.py               # Carbon footprint
-│   ├── page_rank.py            # Page rank
-│   ├── screenshot.py           # Playwright screenshot
+│   ├── server_info.py          # Geolocation & IP info
+│   ├── domain_details_whois.py # WHOIS parsing
+│   ├── archive.py              # Wayback Machine archive
+│   ├── carbon.py               # Sustainable web carbon footprint
+│   ├── page_rank.py            # Open PageRank
+│   ├── screenshot.py           # Playwright screenshot & logo
 │   ├── Machine_Learning.py     # Phishing detection
-│   └── Artificial_Intelligence.py # AI description
+│   └── Artificial_Intelligence.py # AI description & fallback
 ├── src/
-│   ├── components/             # 13 formatter components
-│   ├── pages/Dashboard/        # Main dashboard logic
-│   └── context/                # Toast context
+│   ├── components/             # 13 modular result formatters & cards
+│   ├── pages/Dashboard/        # Dashboard layout, state, score gauge
+│   └── context/                # Toast notifications
+├── scripts/
+│   └── dev.js                  # Unified startup & backend check orchestrator
+├── public/                     # Static assets & SVG favicon
 ├── requirements.txt
-└── package.json
+├── package.json
+└── vite.config.ts
 ```
 
 ---
 
-## Environment Variables
+## Environment Variables (Optional)
 
 Create a `.env` file in the project root:
 
 ```env
-OPENROUTER_API_KEY=your_key_here   # optional — for AI domain descriptions
+OPENROUTER_API_KEY=your_key_here   # Optional — for AI domain descriptions
 ```
 
-Without the key, the AI module falls back to web scraping the target site's meta description.
+*(If not provided, the AI module automatically falls back to meta description analysis).*
 
 ---
 
 ## API Endpoints
 
-| Method | Endpoint | Param |
-|--------|----------|-------|
-| GET | `/api/status` | `url` |
-| GET | `/api/ssl` | `url` |
-| GET | `/api/http_security` | `url` |
-| GET | `/api/hsts` | `url` |
-| GET | `/api/phishing` | `url` |
-| GET | `/api/dns` | `domain` |
-| GET | `/api/whois` | `domain` |
-| GET | `/api/ip` | `domain` |
-| GET | `/api/open_ports` | `domain` |
-| GET | `/api/server_info` | `domain` |
-| GET | `/api/traceroute` | `domain` |
-| GET | `/api/associated_hosts` | `domain` |
-| GET | `/api/wayback` | `url` |
-| GET | `/api/carbon` | `url` |
-| GET | `/api/page_rank` | `domain` |
-| GET | `/api/screenshot` | `url` |
-| GET | `/api/domain_details` | `domain` |
+| Method | Endpoint | Param | Purpose |
+|--------|----------|-------|---------|
+| GET | `/api/health` | None | Instant backend availability check (<5ms) |
+| GET | `/api/status` | `url` | Website online status & response latency |
+| GET | `/api/ssl` | `url` | SSL/TLS certificate details & validity |
+| GET | `/api/http_security` | `url` | Security headers audit |
+| GET | `/api/hsts` | `url` | HSTS enforcement check |
+| GET | `/api/phishing` | `url` | ML phishing vulnerability assessment |
+| GET | `/api/dns` | `domain` | DNS records (A, AAAA, MX, NS, TXT) |
+| GET | `/api/whois` | `domain` | WHOIS domain registration info |
+| GET | `/api/ip` | `domain` | IP address resolution |
+| GET | `/api/open_ports` | `domain` | Port scan check (80, 443, 22, 21, 25, 3306) |
+| GET | `/api/server_info` | `domain` | Geolocation and ASN details |
+| GET | `/api/traceroute` | `domain` | Network traceroute |
+| GET | `/api/associated_hosts` | `domain` | Subdomain enumeration |
+| GET | `/api/wayback` | `url` | Wayback Machine archive count & timeline |
+| GET | `/api/carbon` | `url` | Web carbon footprint & eco rating |
+| GET | `/api/page_rank` | `domain` | PageRank and traffic stats |
+| GET | `/api/screenshot` | `url` | Site screenshot & logo capture |
+| GET | `/api/domain_details` | `domain` | AI-generated domain analysis |
 
-All endpoints include in-memory caching (5-min TTL) and rate limiting (100 req/min).
+---
+
+## Author
+
+**Likethan K J**
+- AI & Data Science Student
+- Full Stack Developer
+- Cybersecurity Enthusiast
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
 
 ---
 
 ## License
 
-MIT
+MIT License
